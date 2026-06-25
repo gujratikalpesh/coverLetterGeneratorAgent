@@ -1,16 +1,63 @@
 """
-**Use Case:** A user pastes a job posting and a short summary of their background. The agent extracts what the employer is really looking for and then writes a tailored cover letter.
+===========================================================================
+ COVER LETTER GENERATOR -- A LangChain Multi-Tool Agent Project
+===========================================================================
 
-**Tool 1 — `extract_job_priorities`**
-- Input: job posting text + a short candidate background summary
-- Task: Identify the top skills, values, and keywords the employer is prioritising, and match them against the candidate's background
-- Output: A prioritised list of selling points the cover letter should emphasise
+ WHAT THIS PROJECT TEACHES YOU:
+   1. How LangChain works (chains, prompts, LLMs, tools, agents)
+   2. How to build a MULTI-TOOL AGENT that uses multiple tools sequentially
+   3. How to connect LangChain to OpenAI
+   4. How prompt templates shape LLM output
+   5. How an agent orchestrates multiple tools in sequence
 
-**Tool 2 — `write_cover_letter`**
-- Input: the prioritised selling points from Tool 1 + candidate background
-- Task: Write a concise, personalised cover letter (3–4 paragraphs) that connects the candidate's experience to the employer's needs
-- Output: A ready-to-send cover letter with a strong opening and clear call-to-action
+ HOW LANGCHAIN WORKS (the big picture):
+   LangChain is a framework that makes it easy to build LLM-powered apps.
 
+     [User Input] --> [Prompt Template] --> [LLM (GPT)] --> [Output]
+
+   - Prompt Template : A reusable template with placeholders (like a form)
+   - LLM            : The AI model that generates text (OpenAI GPT)
+   - Output         : The generated response
+
+ WHAT IS AN AGENT?
+   An agent is an LLM that can USE TOOLS and DECIDE what to do next.
+   Unlike a simple chain (input -> LLM -> output), an agent can:
+     1. Think about what it needs to do
+     2. Pick a tool to use
+     3. Use the tool and see the result
+     4. Decide if it needs more steps or if it's done
+
+   This is the tool-calling loop:
+     THINK -> ACT -> OBSERVE -> THINK -> ... -> FINAL ANSWER
+
+ HOW THIS PROJECT FLOWS:
+   1. User provides a job posting and candidate background
+   2. Agent calls extract_job_priorities tool    -> identifies employer needs and candidate strengths
+   3. Agent calls write_cover_letter tool        -> creates a personalized 3-4 paragraph cover letter
+   4. Agent returns the final cover letter to the user
+
+ KEY LANGCHAIN COMPONENTS USED:
+   - ChatOpenAI      : LLM wrapper that sends prompts to OpenAI's GPT API
+   - PromptTemplate  : Template with {placeholders} filled before sending to LLM
+   - @tool decorator : Turns a Python function into a tool the agent can call
+   - create_agent    : Wires LLM + tools + system prompt into a runnable agent
+
+ THE TWO TOOLS:
+   1. extract_job_priorities(job_posting, candidate_background)
+      - Analyzes the job posting and candidate background
+      - Returns a prioritized list of selling points for the cover letter
+   
+   2. write_cover_letter(priorities, candidate_background)
+      - Takes the extracted priorities and candidate background
+      - Generates a polished, personalized cover letter
+
+ SETUP:
+   1. pip install -r requirements.txt
+   2. Copy .env.example to .env and add your OpenAI API key
+   3. python cover_letter_generator.py
+
+ See README.md for full documentation and usage examples.
+===========================================================================
 """
 
 import logging
